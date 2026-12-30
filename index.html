@@ -80,6 +80,8 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600}
 .share-status{min-height:1.7em;margin-top:10px;font-size:12px;color:#666}
 .footer{padding:60px 0 40px;text-align:center;font-size:12px;letter-spacing:0.2em;color:#999;border-top:1px solid var(--line);margin-top:60px}
 @media(max-width:800px){.hero{grid-template-columns:1fr}.promotion{grid-template-columns:1fr}.promotion-links{justify-content:flex-start}.bio{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.carnet-head{display:block}.carnet-head p{margin-top:12px}.carnet-grid{grid-template-columns:1fr}.carnet-short{display:block}.carnet-short .badge{display:block;margin-bottom:8px}.share-box{grid-template-columns:1fr;text-align:center}.share-qr{max-width:180px;margin:0 auto}.share-actions{justify-content:center}}
+.voeux-2027{padding:40px 0 42px;border-bottom:1px solid var(--line)}
+.voeux-2027 img{display:block;width:min(100%,384px);height:auto;margin:0 auto;box-shadow:0 12px 30px rgba(37,25,17,.13)}
 </style>
 </head>
 <body>
@@ -94,6 +96,10 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600}
       <p style="margin-top:24px;"><a class="btn accent" href="#nouveautes-carnet">Nouvelles entrées du Carnet ↓</a></p>
     </div>
   </section>
+
+  <aside class="voeux-2027" id="voeux-2027" hidden aria-label="Les vœux de Bruno pour 2027">
+    <img src="images/carte-voeux-2027.png" loading="lazy" width="1024" height="1536" alt="Deux amis discutent. « Tu as reçu les vœux de Bruno ? » « Oui. Pour une fois, ça tenait en une page ! » Bonne année 2027 !">
+  </aside>
 
   <aside class="promotion" id="promotion-romans" aria-labelledby="promotion-romans-titre">
     <div>
@@ -244,6 +250,9 @@ const promotionDate = document.getElementById('promotion-romans-date');
 const promotionStart = new Date('2026-11-27T09:00:00+01:00');
 const promotionEnd = new Date('2026-12-02T09:00:00+01:00');
 const now = new Date();
+const voeuxStart = new Date('2027-01-01T00:00:00+01:00');
+const voeuxEnd = new Date('2027-01-16T00:00:00+01:00');
+document.getElementById('voeux-2027').hidden = !(now >= voeuxStart && now < voeuxEnd);
 
 if (now >= promotionEnd) {
   promotion.hidden = true;
